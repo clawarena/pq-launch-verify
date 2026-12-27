@@ -1,0 +1,100 @@
+{
+  "name": "PQ Launch V1",
+  "chainId": 56,
+  "protocolId": "PQFlap.Launcher.v1",
+  "protocolVersion": 1,
+  "contracts": {
+    "launcher": {
+      "address": "0x1125f4e46065fb260293ec8ac5e3d7ca25593283",
+      "codeHash": "0xafe167d0c5e79880c4868a37de494e4e95138101749e21d784a61c1c997c1e45",
+      "deployBlock": 141739616,
+      "deployTransaction": "0x20904390eb07d8d6d2003e9efa1751317018f6a243b5d1e101c416eb91b3a6f1"
+    },
+    "registry": {
+      "address": "0xbf2d16f6db0827214870d4fc397930505f4a9192",
+      "codeHash": "0x4d882d4f3ce210b879da1529220b06f09b843b67b697c9cf7f7b4add7a6dbd28",
+      "deployBlock": 141739612,
+      "deployTransaction": "0xe47c4ee358ea0f4c7d003e822e4f66352ff7183b1ba3021a7a18fb50cbf990ee"
+    },
+    "slhVerifier": {
+      "address": "0xaa9b58ff401a68c546c6367549f37a8e91d45011",
+      "codeHash": "0xe12f569992d5fe0c2c122e12f661ee1af45c14df882f3c4f37258f42b4207039",
+      "deployBlock": 141739605,
+      "deployTransaction": "0xa99c876ed51e39e71f501a07cf67881c6974b32e70a11393c77e2fd499399d43"
+    },
+    "mlVerifier": {
+      "address": "0xaf966d966d97883a8bb52f57a8933ac36fb77126",
+      "codeHash": "0x09e363e311b1564a9d96d288992b9c6e80e17b89dea8665e47f4fa9764fbe802",
+      "deployBlock": 141739609,
+      "deployTransaction": "0x41a8529830c0e5375aea63698ddde06cdb52a41058bc354b6b2342bdccdb3d52"
+    }
+  },
+  "flap": {
+    "portal": "0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0"
+  },
+  "algorithms": [
+    {
+      "id": "ML-DSA-65",
+      "standard": "NIST FIPS 204",
+      "publicKeyBytes": 1952,
+      "signatureBytes": 3309,
+      "context": "empty"
+    },
+    {
+      "id": "SLH-DSA-SHA2-128s",
+      "standard": "NIST FIPS 205",
+      "publicKeyBytes": 32,
+      "signatureBytes": 7856,
+      "context": "empty"
+    }
+  ],
+  "launchKeys": [
+    {
+      "version": 0,
+      "slhKeyHash": "0x09e87e5ced33717bc44c2e122d684e29654f0bd22dc50d19769b9d1e92b827e4",
+      "mlKeyHash": "0xe12ec8f91ae5155f9668daf5b88b9ef75b87599a8c4e7593ab7664ba2f68502f",
+      "activatedBlock": 141739612
+    }
+  ],
+  "digest": {
+    "description": "keccak256(abi.encode(...)); both algorithms sign these 32 bytes",
+    "fields": [
+      "bytes32 keccak256(\"PQFlap.Launcher.v1\")",
+      "uint256 chainId",
+      "address launcher",
+      "bytes32 keccak256(slhPublicKey)",
+      "bytes32 keccak256(mlPublicKey)",
+      "address creator",
+      "address token",
+      "bytes32 text",
+      "bytes32 terms"
+    ],
+    "text": "keccak256(abi.encode(keccak256(name), keccak256(symbol), keccak256(metaCid)))",
+    "terms": "keccak256(abi.encode(address quoteToken, uint96 firstBuy, uint16 taxRate, uint64 deadline, uint32 keyVersion))"
+  },
+  "nativePrecompiles": {
+    "specification": "BEP-736 (draft)",
+    "mlDsa65": "0x0000000000000000000000000000000000000071",
+    "slhDsaSha2_128s": "0x0000000000000000000000000000000000000072",
+    "input": "publicKey || message || signature",
+    "success": "32 bytes equal to 1"
+  },
+  "source": {
+    "solc": "0.8.26+commit.8a97fa7a",
+    "evmVersion": "cancun",
+    "viaIR": true,
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "gitCommit": null,
+    "verifiers": {
+      "slh": "glaux-eth/slh-dsa-verifier@975fd5c07bc75635ee93282b52f7f88d0bb3e683",
+      "ml": "eth-act/ml-dsa-fv@2483b01eba979610fc845ce617af61fb5df93401"
+    }
+  },
+  "testVectors": [
+    "testvectors/mainnet.json",
+    "testvectors/offline-vector.json"
+  ]
+}

@@ -1,0 +1,723 @@
+[
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "slhEvm_",
+    "type": "address"
+   },
+   {
+    "internalType": "address",
+    "name": "mlEvm_",
+    "type": "address"
+   },
+   {
+    "internalType": "bytes",
+    "name": "launchKeys",
+    "type": "bytes"
+   },
+   {
+    "internalType": "bytes",
+    "name": "adminKeys",
+    "type": "bytes"
+   },
+   {
+    "internalType": "bytes",
+    "name": "buybackKeys",
+    "type": "bytes"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "constructor"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint8",
+    "name": "role",
+    "type": "uint8"
+   },
+   {
+    "indexed": true,
+    "internalType": "uint32",
+    "name": "version",
+    "type": "uint32"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "slh",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "ml",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "address",
+    "name": "pubkeys",
+    "type": "address"
+   }
+  ],
+  "name": "KeyActivated",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "blockNumber",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "enum PQRegistry.Mode",
+    "name": "mode",
+    "type": "uint8"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint32",
+    "name": "adminVersion",
+    "type": "uint32"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "activationDigest",
+    "type": "bytes32"
+   }
+  ],
+  "name": "NativeVerificationActivated",
+  "type": "event"
+ },
+ {
+  "inputs": [],
+  "name": "ADMIN",
+  "outputs": [
+   {
+    "internalType": "uint8",
+    "name": "",
+    "type": "uint8"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "BUYBACK",
+  "outputs": [
+   {
+    "internalType": "uint8",
+    "name": "",
+    "type": "uint8"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "LAUNCH",
+  "outputs": [
+   {
+    "internalType": "uint8",
+    "name": "",
+    "type": "uint8"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "NATIVE_ML",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "NATIVE_SLH",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "components": [
+     {
+      "internalType": "bytes",
+      "name": "pkS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "pkM",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigM",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct Sigs",
+    "name": "g",
+    "type": "tuple"
+   }
+  ],
+  "name": "activateNative",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "activationDigest",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "adminNonce",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint8",
+    "name": "role",
+    "type": "uint8"
+   },
+   {
+    "internalType": "uint32",
+    "name": "version",
+    "type": "uint32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "digest",
+    "type": "bytes32"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes",
+      "name": "pkS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "pkM",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigM",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct Sigs",
+    "name": "g",
+    "type": "tuple"
+   }
+  ],
+  "name": "check",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint8",
+    "name": "role",
+    "type": "uint8"
+   }
+  ],
+  "name": "currentVersion",
+  "outputs": [
+   {
+    "internalType": "uint32",
+    "name": "",
+    "type": "uint32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint8",
+    "name": "role",
+    "type": "uint8"
+   },
+   {
+    "internalType": "uint32",
+    "name": "version",
+    "type": "uint32"
+   }
+  ],
+  "name": "keySet",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "bytes32",
+      "name": "slh",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "ml",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "pubkeys",
+      "type": "address"
+     },
+     {
+      "internalType": "uint64",
+      "name": "activatedBlock",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "retiredBlock",
+      "type": "uint64"
+     }
+    ],
+    "internalType": "struct PQRegistry.KeySet",
+    "name": "",
+    "type": "tuple"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "mlEvm",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "mlEvmCodehash",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "mode",
+  "outputs": [
+   {
+    "internalType": "enum PQRegistry.Mode",
+    "name": "",
+    "type": "uint8"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "nativeActivatedBlock",
+  "outputs": [
+   {
+    "internalType": "uint64",
+    "name": "",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint8",
+    "name": "role",
+    "type": "uint8"
+   },
+   {
+    "internalType": "uint32",
+    "name": "version",
+    "type": "uint32"
+   }
+  ],
+  "name": "publicKeys",
+  "outputs": [
+   {
+    "internalType": "bytes",
+    "name": "pkS",
+    "type": "bytes"
+   },
+   {
+    "internalType": "bytes",
+    "name": "pkM",
+    "type": "bytes"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint8",
+    "name": "role",
+    "type": "uint8"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes",
+      "name": "pkS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "pkM",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigM",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct Sigs",
+    "name": "admin",
+    "type": "tuple"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes",
+      "name": "pkS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "pkM",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigM",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct Sigs",
+    "name": "next",
+    "type": "tuple"
+   }
+  ],
+  "name": "rotate",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint8",
+    "name": "role",
+    "type": "uint8"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "newSlh",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "newMl",
+    "type": "bytes32"
+   }
+  ],
+  "name": "rotationDigest",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "slhEvm",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "slhEvmCodehash",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "name": "usedKey",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "digest",
+    "type": "bytes32"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes",
+      "name": "pkS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "pkM",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigM",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct Sigs",
+    "name": "g",
+    "type": "tuple"
+   }
+  ],
+  "name": "verify",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "digest",
+    "type": "bytes32"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes",
+      "name": "pkS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "pkM",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigM",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct Sigs",
+    "name": "g",
+    "type": "tuple"
+   }
+  ],
+  "name": "verifyEvm",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "ml",
+    "type": "bool"
+   },
+   {
+    "internalType": "bool",
+    "name": "slh",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "digest",
+    "type": "bytes32"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes",
+      "name": "pkS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "pkM",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigM",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct Sigs",
+    "name": "g",
+    "type": "tuple"
+   }
+  ],
+  "name": "verifyNative",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "ml",
+    "type": "bool"
+   },
+   {
+    "internalType": "bool",
+    "name": "slh",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ }
+]

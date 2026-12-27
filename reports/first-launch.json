@@ -1,0 +1,249 @@
+{
+  "issuance": {
+    "sdkVersion": "1.0.0",
+    "protocol": "PQFlap.Launcher.v1",
+    "token": "0xce116a7e137bcc72f32f721a8004b7603a037777",
+    "chainId": 56,
+    "verdict": "VERIFIED",
+    "launchBlock": "141740444",
+    "launchMode": "EVM",
+    "registryModeNow": "EVM",
+    "keyVersion": 0,
+    "digest": "0xd13e450218fe4ea4b61ffe13f2cbcdc0a259dd3ff51ef6cf02e31c6de889fc90",
+    "checks": {
+      "official_launcher": "pass",
+      "official_registry": "pass",
+      "bytecode": "pass",
+      "protocol_version": "pass",
+      "signing_keys": "pass",
+      "launch_transaction": "pass",
+      "signed_parameters": "pass",
+      "ml_dsa_65": "pass",
+      "slh_dsa_128s": "pass"
+    },
+    "evmReplay": {
+      "mlDsa65": true,
+      "slhDsaSha2_128s": true
+    },
+    "mainnetNative": {
+      "mlDsa65": "NOT_ACTIVE",
+      "slhDsaSha2_128s": "NOT_ACTIVE"
+    }
+  },
+  "firstToken": {
+    "index": 0,
+    "token": "0xce116a7e137bcc72f32f721a8004b7603a037777",
+    "observedBlock": 141740646,
+    "observedBlockHash": "0x5e1118705b58ec2d263fb974573668307f71a525d76a0c20dcba6dfc4f4a71b2",
+    "countAtObservation": 1
+  },
+  "launchBlockHash": "0xdaf59f3b7227413e7a7c2fde25b1cf13e88b382bbdab269dc445a78e8ea00e4a",
+  "traceReturnOrder": [
+    {
+      "path": "calls[1].calls[0]",
+      "label": "SLH-DSA-SHA2-128s",
+      "call": "STATICCALL",
+      "to": "0xaa9b58ff401a68c546c6367549f37a8e91d45011",
+      "inputBytes": 8196,
+      "inputSHA256": "c066b3f8283599b009ae07ff5ccff2ddccee034b2f43b2c897f928086ad913ba",
+      "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "gasUsed": 773265
+    },
+    {
+      "path": "calls[1].calls[1]",
+      "label": "ML-DSA-65",
+      "call": "STATICCALL",
+      "to": "0xaf966d966d97883a8bb52f57a8933ac36fb77126",
+      "inputBytes": 5293,
+      "inputSHA256": "f16416012d2cdceb594b7d1cfc8cf1ac14ccf75c57a8f9bd6c4ec8658c9a3e5c",
+      "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "gasUsed": 3509932
+    },
+    {
+      "path": "calls[1]",
+      "label": "PQRegistry.check",
+      "call": "STATICCALL",
+      "to": "0xbf2d16f6db0827214870d4fc397930505f4a9192",
+      "inputBytes": 13572,
+      "inputSHA256": "3f65af7bdf8156284174902716e349602b738e5752fd66bdb79e2385b1e4132a",
+      "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "gasUsed": 4301209
+    },
+    {
+      "path": "calls[2]",
+      "label": "Flap.newTokenV6",
+      "call": "CALL",
+      "to": "0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0",
+      "inputBytes": 1156,
+      "inputSHA256": "238556ef6f6e5ba26998d13147cfbb4486222e41095b5d6cda483c9d0e6b1d4a",
+      "output": "0x000000000000000000000000ce116a7e137bcc72f32f721a8004b7603a037777",
+      "gasUsed": 5597571
+    }
+  ],
+  "samples": {
+    "bscEvm": {
+      "chainId": 56,
+      "block": 141740765,
+      "blockHash": "0xc8ab113e337cf5f1e6730b9fda7eb90f0f303643baab7aef552569c51e9bf0a4",
+      "results": [
+        {
+          "name": "ml.original",
+          "to": "0xaf966d966d97883a8bb52f57a8933ac36fb77126",
+          "inputSHA256": "f16416012d2cdceb594b7d1cfc8cf1ac14ccf75c57a8f9bd6c4ec8658c9a3e5c",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "name": "ml.changedSignature",
+          "to": "0xaf966d966d97883a8bb52f57a8933ac36fb77126",
+          "inputSHA256": "f85d64e757b8a0447f86be8dec59a403433f879220c06790aefbc7d185ebf2ba",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "name": "ml.changedDigest",
+          "to": "0xaf966d966d97883a8bb52f57a8933ac36fb77126",
+          "inputSHA256": "22e7f2ddcc4e69d58138bf04d9f5563818ea2e638110c3bed7180707b9bb1fe1",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "name": "slh.original",
+          "to": "0xaa9b58ff401a68c546c6367549f37a8e91d45011",
+          "inputSHA256": "c066b3f8283599b009ae07ff5ccff2ddccee034b2f43b2c897f928086ad913ba",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "name": "slh.changedSignature",
+          "to": "0xaa9b58ff401a68c546c6367549f37a8e91d45011",
+          "inputSHA256": "f60de9b9c1cc200545b6ed5cb662ef0e1830aa2f45efeca1054e4c97e7f5640b",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "name": "slh.changedDigest",
+          "to": "0xaa9b58ff401a68c546c6367549f37a8e91d45011",
+          "inputSHA256": "3d3e35009a0b8827dfeaa3911a2818b4ecf2ab4ac915c5d0327971e9d373ad20",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "name": "registry.original",
+          "to": "0xbf2d16f6db0827214870d4fc397930505f4a9192",
+          "inputSHA256": "3f65af7bdf8156284174902716e349602b738e5752fd66bdb79e2385b1e4132a",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "name": "registry.changedML",
+          "to": "0xbf2d16f6db0827214870d4fc397930505f4a9192",
+          "inputSHA256": "d2155017ebab67fbb6fb75ac38cbb40ddbc8b8fc1289bb8cc389f91bbbaa6bde",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "name": "registry.changedSLH",
+          "to": "0xbf2d16f6db0827214870d4fc397930505f4a9192",
+          "inputSHA256": "fe715ad58ece9d4039bacc4743147710d5da47e4ed0e64921899f1493544b468",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "name": "registry.changedDigest",
+          "to": "0xbf2d16f6db0827214870d4fc397930505f4a9192",
+          "inputSHA256": "82efcd9336bb31b01b7f64cf2a15a33a250c9d3b6ab1c19915d922f6ab6984da",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "matchingSources": 3
+    },
+    "chapelNative": {
+      "chainId": 97,
+      "block": 150866939,
+      "blockHash": "0x8bf78c56bd9d0573d2854365f1da2613b39b992d8396fa28334f730a59f16cac",
+      "results": [
+        {
+          "name": "71.original",
+          "to": "0x0000000000000000000000000000000000000071",
+          "inputSHA256": "66c34da0cb87d06f7af5f1b8e817d15216afce705f90b5b4c0c5a20e5e722aa1",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "name": "71.changedDigest",
+          "to": "0x0000000000000000000000000000000000000071",
+          "inputSHA256": "45357c2a238e5a45e06295e5e024cd905f7a3dbe557b81f21d4af8f9caaff0a3",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "name": "72.original",
+          "to": "0x0000000000000000000000000000000000000072",
+          "inputSHA256": "bcbf0cdf580dfb1c2baf41917e6ded914d9c6b780f25ebe0c52ee15f375617eb",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "name": "72.changedDigest",
+          "to": "0x0000000000000000000000000000000000000072",
+          "inputSHA256": "e6958960cbad45a828cbcbc186e8198eaca4bb0a4b52fe13c2c3c3606ca62b71",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "matchingSources": 2
+    },
+    "bscNative": {
+      "chainId": 56,
+      "block": 141740765,
+      "blockHash": "0xc8ab113e337cf5f1e6730b9fda7eb90f0f303643baab7aef552569c51e9bf0a4",
+      "results": [
+        {
+          "name": "71.original",
+          "to": "0x0000000000000000000000000000000000000071",
+          "inputSHA256": "66c34da0cb87d06f7af5f1b8e817d15216afce705f90b5b4c0c5a20e5e722aa1",
+          "output": "0x"
+        },
+        {
+          "name": "71.changedDigest",
+          "to": "0x0000000000000000000000000000000000000071",
+          "inputSHA256": "45357c2a238e5a45e06295e5e024cd905f7a3dbe557b81f21d4af8f9caaff0a3",
+          "output": "0x"
+        },
+        {
+          "name": "72.original",
+          "to": "0x0000000000000000000000000000000000000072",
+          "inputSHA256": "bcbf0cdf580dfb1c2baf41917e6ded914d9c6b780f25ebe0c52ee15f375617eb",
+          "output": "0x"
+        },
+        {
+          "name": "72.changedDigest",
+          "to": "0x0000000000000000000000000000000000000072",
+          "inputSHA256": "e6958960cbad45a828cbcbc186e8198eaca4bb0a4b52fe13c2c3c3606ca62b71",
+          "output": "0x"
+        }
+      ],
+      "matchingSources": 3
+    },
+    "chapelRepeat": {
+      "chainId": 97,
+      "block": 150866946,
+      "blockHash": "0xab4072bbd70a2617a53397f30fa5139a6ea3f9d911a0e0d755e5764dd62f7d51",
+      "results": [
+        {
+          "name": "71.original",
+          "to": "0x0000000000000000000000000000000000000071",
+          "inputSHA256": "66c34da0cb87d06f7af5f1b8e817d15216afce705f90b5b4c0c5a20e5e722aa1",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "name": "71.changedDigest",
+          "to": "0x0000000000000000000000000000000000000071",
+          "inputSHA256": "45357c2a238e5a45e06295e5e024cd905f7a3dbe557b81f21d4af8f9caaff0a3",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "name": "72.original",
+          "to": "0x0000000000000000000000000000000000000072",
+          "inputSHA256": "bcbf0cdf580dfb1c2baf41917e6ded914d9c6b780f25ebe0c52ee15f375617eb",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "name": "72.changedDigest",
+          "to": "0x0000000000000000000000000000000000000072",
+          "inputSHA256": "e6958960cbad45a828cbcbc186e8198eaca4bb0a4b52fe13c2c3c3606ca62b71",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "matchingSources": 1
+    }
+  }
+}

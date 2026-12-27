@@ -1,0 +1,26 @@
+{
+  "name": "pq-launch-verify",
+  "version": "1.0.0",
+  "description": "Independent verifier for tokens issued by PQ Launch (ML-DSA-65 + SLH-DSA-SHA2-128s on BNB Chain)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "pq-verify": "verify.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/verify.test.mjs",
+    "replay": "node replay.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.6.1",
+    "viem": "2.58.15"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  },
+  "private": true
+}
