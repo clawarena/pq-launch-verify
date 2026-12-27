@@ -1,0 +1,33 @@
+{
+  "chainId": 97,
+  "parentBlock": 150883092,
+  "parentHash": "0xc9f3f928148294f6837b0449ca6fff32ec9038141a9b99731476cc8f76824ce2",
+  "method": "eth_simulateV1",
+  "scope": "Temporary PQRegistry only. No Flap deployment. No broadcast.",
+  "originalIssuanceDigest": "0xd13e450218fe4ea4b61ffe13f2cbcdc0a259dd3ff51ef6cf02e31c6de889fc90",
+  "creationBytecodeKeccak256": "0xdce67b2e1c9510edf2e6d386847603143be6546aaf3c12401fb7986be900940d",
+  "precompilesOverridden": false,
+  "before": {
+    "mode": "EVM",
+    "launchCheck": true,
+    "nativeReplay": [
+      true,
+      true
+    ]
+  },
+  "activation": {
+    "event": "NativeVerificationActivated",
+    "mode": "NATIVE",
+    "recordedSimulatedBlock": 150883093
+  },
+  "after": {
+    "mode": "NATIVE",
+    "launchCheck": true,
+    "nativeReplay": [
+      true,
+      true
+    ],
+    "changedDigest": false,
+    "secondActivation": "already native"
+  }
+}

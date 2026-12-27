@@ -4,6 +4,8 @@
 
 **在 BSC 主网区块 141740444，发行合约通过两个 EVM 验签器验证了首币的两份后量子签名，随后调用 Flap 创建代币。**
 
+> **旧币原生复验无需等待 PQ Launch 切换。** BSC 主网两个原生验签接口可用后，即使 Registry 仍处于 EVM 模式，任何人也能复验已有 V1 代币的发行双签。切换后发行的 V1 新币从发行时就走原生验签。[查看 Chapel 演练和复验方法](labs/pre-to-native/README.zh.md)。
+
 [实测报告](reports/first-launch.md)　·　[原始返回值](reports/first-launch.json)　·　[合约源码](contracts/src/)　·　[验签规则](docs/PROTOCOL.md)　·　[隐私说明](docs/PRIVACY.md)
 
 ![PQ Launch Pre，区块 141740444。首币两份原始签名通过，注册合约返回 1，Flap 创建代币](docs/assets/issuance.png)

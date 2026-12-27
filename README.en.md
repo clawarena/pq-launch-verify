@@ -4,6 +4,8 @@
 
 **Before native verification was available on BSC mainnet, the first launch passed two on-chain post-quantum signature checks. Flap created the token only after both checks succeeded.**
 
+> **Existing tokens can be reverified without waiting for PQ Launch to switch.** Once both native verifiers are live on BSC mainnet, anyone can recheck a V1 launch, even while the Registry still uses EVM. V1 tokens issued after the switch use native verification from launch. [See the Chapel rehearsal and verify a token](labs/pre-to-native/README.md).
+
 [Evidence](reports/first-launch.json)　·　[Report in Chinese](reports/first-launch.md)　·　[Contracts](contracts/src/)　·　[Protocol manifest](protocols/bsc-mainnet/v1.json)　·　[Privacy](docs/PRIVACY.md#english)
 
 ![PQ Launch Pre at block 141740444. Both signatures passed, the registry returned one and Flap created the token](docs/assets/issuance-en.png)
