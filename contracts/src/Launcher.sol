@@ -14,7 +14,7 @@ struct QuoteConfig { uint8 enabled; uint8 defaultCurve; uint8 alternativeCurve; 
 
 /**
  * Verifies two post-quantum signatures, then creates a Flap tax token in the same transaction.
- * No vault: after the Flap protocol fee the whole tax goes to holders as dividends.
+ * No vault: after the Flap protocol fee net tax goes to holders by default or to a signed wallet.
  * Every launch parameter a creator can choose is covered by both signatures.
  * The signatures are not copied into storage: they are part of the launch transaction's calldata, and the
  * record keeps the block number so anyone can find that transaction from the token address alone.
@@ -74,13 +74,28 @@ contract PQLauncher {
         return keccak256(abi.encode(keccak256("PQFlap.Launcher.v1"), block.chainid, address(this), k.slh, k.ml, creator, r.token, text, terms));
     }
 
+    /// Both signatures must cover the selected wallet. Default launches retain the V1 digest.
+    function digestForWallet(Request calldata r, address creator, address wallet) public view returns (bytes32) {
+        require(wallet != address(0), "wallet");
+        return keccak256(abi.encode(keccak256("PQFlap.Launcher.wallet.v1"), digestOf(r, creator), wallet));
+    }
+
     function launch(Request calldata r, Sigs calldata g) external payable returns (address token) {
+        return _launch(r, g, address(0));
+    }
+
+    function launchToWallet(Request calldata r, Sigs calldata g, address wallet) external payable returns (address token) {
+        require(wallet != address(0), "wallet");
+        return _launch(r, g, wallet);
+    }
+
+    function _launch(Request calldata r, Sigs calldata g, address wallet) private returns (address token) {
         require(lock == 0, "reentry"); lock = 1;
         require(msg.sender == tx.origin && msg.sender.code.length == 0, "wallet only");
         require(block.timestamp <= r.deadline, "expired");
         require(r.taxRate == 100 || r.taxRate == 200 || r.taxRate == 300, "tax");
         require(isQuoteTokenSupported(r.quoteToken), "quote");
-        bytes32 digest = digestOf(r, msg.sender);
+        bytes32 digest = wallet == address(0) ? digestOf(r, msg.sender) : digestForWallet(r, msg.sender, wallet);
         require(registry.check(LAUNCH_ROLE, r.keyVersion, digest, g), "pq");
 
         bool native = r.quoteToken == address(0);
@@ -93,7 +108,7 @@ contract PQLauncher {
             _call(r.quoteToken, abi.encodeWithSelector(0x095ea7b3, PORTAL, uint256(r.firstBuy)));
         }
 
-        token = ILaunchPortal(PORTAL).newTokenV6{value: msg.value}(_params(r));
+        token = ILaunchPortal(PORTAL).newTokenV6{value: msg.value}(_params(r, wallet));
         require(token == r.token, "token");
         records[token] = Record(digest, r.deadline, r.keyVersion, r.quoteToken, uint64(block.number), registry.mode(), r.taxRate, msg.sender, r.firstBuy);
         tokens.push(token);
@@ -112,17 +127,22 @@ contract PQLauncher {
         lock = 0;
     }
 
-    function _params(Request calldata r) private view returns (IPortalTypes.NewTokenV6Params memory p) {
+    function _params(Request calldata r, address wallet) private view returns (IPortalTypes.NewTokenV6Params memory p) {
         p.name = r.name; p.symbol = r.symbol; p.meta = r.meta; p.salt = r.salt;
         p.dexThresh = IPortalCommonTypes.DexThreshType(1);
         p.migratorType = IPortalTypes.MigratorType(1);
         p.quoteToken = r.quoteToken; p.quoteAmt = r.firstBuy;
-        p.beneficiary = msg.sender; // receives nothing: the marketing share is zero
         p.buyTaxRate = r.taxRate; p.sellTaxRate = r.taxRate;
         p.taxDuration = 3153600000;
-        p.dividendBps = 10_000;
-        p.minimumShareBalance = MINIMUM_SHARE;
-        p.dividendToken = r.quoteToken;
+        if (wallet == address(0)) {
+            p.beneficiary = msg.sender;
+            p.dividendBps = 10_000;
+            p.minimumShareBalance = MINIMUM_SHARE;
+            p.dividendToken = r.quoteToken;
+        } else {
+            p.beneficiary = wallet;
+            p.mktBps = 10_000;
+        }
         p.tokenVersion = IPortalTypes.TokenVersion(6);
     }
 

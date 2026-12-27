@@ -48,7 +48,7 @@ export interface Report {
   mode: 'EVM' | 'NATIVE' | null; registryMode: 'EVM' | 'NATIVE' | null; native: { mlDsa65: NativeStatus; slhDsaSha2_128s: NativeStatus } | null;
   onchainEvm: { mlDsa65: boolean; slhDsaSha2_128s: boolean } | null;
   launch: { transaction: Hex; block: string; creator: Address } | null;
-  signed: { name: string; symbol: string; meta: string; quoteToken: Address; firstBuy: string; taxRate: number; deadline: string; keyVersion: number } | null;
+  signed: { wallet?: Address | null; name: string; symbol: string; meta: string; quoteToken: Address; firstBuy: string; taxRate: number; deadline: string; keyVersion: number } | null;
   digest: Hex | null; keyVersion: number | null; signatures: Signatures | null; error: string | null;
 }
 
@@ -58,6 +58,7 @@ const launcherAbi = parseAbi([
   'struct Record { bytes32 digest; uint64 deadline; uint32 keyVersion; address quote; uint64 blockNumber; uint8 mode; uint16 taxRate; address creator; uint96 firstBuy; }',
   'function registry() view returns (address)',
   'function record(address token) view returns (Record)',
+  'function launchToWallet(Request r, Sigs g, address wallet) payable returns (address)',
   'function launch(Request r, Sigs g) payable returns (address)',
   'event Launched(address indexed token, address indexed creator, bytes32 digest, uint32 keyVersion, uint8 mode)',
 ]);
@@ -86,6 +87,10 @@ export function launchDigest(m: {
     [T('bytes32'), T('uint256'), T('address'), T('bytes32'), T('bytes32'), T('address'), T('address'), T('bytes32'), T('bytes32')],
     [keccak256(toHex('PQFlap.Launcher.v1')), m.chainId, m.launcher, m.slhKeyHash, m.mlKeyHash, m.creator, m.token, text, terms],
   ));
+}
+
+export function walletDigest(base: Hex, wallet: Address): Hex {
+  return keccak256(encodeAbiParameters([T('bytes32'),T('bytes32'),T('address')], [keccak256(toHex('PQFlap.Launcher.wallet.v1')),base,wallet]));
 }
 
 /** Pure signature checks against the raw 32-byte digest (FIPS 204 / 205, empty context) */
@@ -170,17 +175,17 @@ export async function verify(token: string, options: Options = {}): Promise<Repo
 
     // the launch transaction: top-level call to the launcher in the recorded block
     const block = await client.getBlock({ blockNumber: record.blockNumber, includeTransactions: true });
-    let found: { tx: any; request: any; sigs: Signatures; receipt: any } | null = null;
+    let found: { wallet: Address | null; tx: any; request: any; sigs: Signatures; receipt: any } | null = null;
     for (const tx of block.transactions as any[]) {
       if (!tx.to || !same(tx.to, launcher.address)) continue;
       let call: any;
       try { call = decodeFunctionData({ abi: launcherAbi, data: tx.input }); } catch { continue; }
-      if (call.functionName !== 'launch' || !same(call.args[0].token, ca)) continue;
+      if (!['launch', 'launchToWallet'].includes(call.functionName) || !same(call.args[0].token, ca)) continue;
       const receipt = await client.getTransactionReceipt({ hash: tx.hash });
-      if (receipt.status === 'success') { found = { tx, request: call.args[0], sigs: call.args[1], receipt }; break; }
+      if (receipt.status === 'success') { found = { wallet: call.args[2] ?? null, tx, request: call.args[0], sigs: call.args[1], receipt }; break; }
     }
     if (!found) { report.error = 'the RPC did not return the launch transaction; use a node that keeps block history'; return finish(); }
-    const { tx, request, sigs, receipt } = found;
+    const { wallet, tx, request, sigs, receipt } = found;
     report.launch = { transaction: tx.hash, block: String(record.blockNumber), creator: record.creator };
     report.signatures = { pkS: sigs.pkS, sigS: sigs.sigS, pkM: sigs.pkM, sigM: sigs.sigM };
 
@@ -199,11 +204,12 @@ export async function verify(token: string, options: Options = {}): Promise<Repo
       `${tx.hash}: Launched event ${event ? 'found' : 'missing'}, Flap TokenCreated ${flapCreated ? 'found' : 'missing'}`);
 
     const [name, symbol, meta, taxRate] = await Promise.all(['name', 'symbol', 'metaURI', 'buyTaxRate'].map((f) => read(ca, tokenAbi, f)));
-    report.signed = { name, symbol, meta, quoteToken: record.quote, firstBuy: String(record.firstBuy), taxRate: Number(record.taxRate), deadline: String(record.deadline), keyVersion: Number(record.keyVersion) };
-    const digest = launchDigest({
+    report.signed = { wallet, name, symbol, meta, quoteToken: record.quote, firstBuy: String(record.firstBuy), taxRate: Number(record.taxRate), deadline: String(record.deadline), keyVersion: Number(record.keyVersion) };
+    const baseDigest = launchDigest({
       chainId: BigInt(manifest.chainId), launcher: launcher.address, slhKeyHash: keys.slh, mlKeyHash: keys.ml, creator: record.creator, token: ca,
       name, symbol, meta, quoteToken: record.quote, firstBuy: record.firstBuy, taxRate: Number(record.taxRate), deadline: record.deadline, keyVersion: Number(record.keyVersion),
     });
+    const digest = wallet ? walletDigest(baseDigest, wallet) : baseDigest;
     const differs = [
       [request.name, name, 'name'], [request.symbol, symbol, 'symbol'], [request.meta, meta, 'image'], [Number(taxRate), Number(record.taxRate), 'tax rate'],
       [Number(request.taxRate), Number(record.taxRate), 'signed tax rate'], [request.firstBuy, record.firstBuy, 'first buy'], [request.deadline, record.deadline, 'deadline'],

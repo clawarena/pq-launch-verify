@@ -1,3 +1,9 @@
+> **PQ Launch 社区版 · 非官方 fork。** 基于[官方仓库](https://github.com/pqverify/pq-launch-verify)，独立运营，与官方无隶属关系。
+>
+> 与官方的差别：`contracts/src/Launcher.sol` 新增 `launchToWallet`，可将税收转入双签覆盖的指定钱包；`src/index.ts` 与 `dist/` 的验签 SDK 相应支持该模式。
+>
+> 以下为官方原始文档，其中的地址、认证、SDK 哈希和实测结果仅适用于官方版本。根目录 `SHA256SUMS`、`contracts/abi`、`contracts/metadata` 等也是官方归档，与上述改动过的文件不对应。
+
 <p align="center"><strong>简体中文</strong>　·　<a href="README.en.md">English</a></p>
 
 # PQ Launch Pre｜BSC 主网代币发行的后量子双签实验
